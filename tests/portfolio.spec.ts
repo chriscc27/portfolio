@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const demos = ['cafe', 'tienda', 'inventario'];
-const pages = ['/es/', '/en/', ...demos.map(d => `/demos/${d}/`)];
+const pages = ['es/', 'en/', ...demos.map(d => `demos/${d}/`)];
 
 test('routes, links and images resolve; no console errors', async ({ page, request }) => {
   const errors: string[] = [];
@@ -18,7 +18,7 @@ test('routes, links and images resolve; no console errors', async ({ page, reque
 });
 
 test('home: demo cards open in a new tab and theme toggles', async ({ page, context }) => {
-  await page.goto('/es/');
+  await page.goto('es/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   const links = page.locator('.card .open');
   await expect(links).toHaveCount(3);
@@ -29,13 +29,13 @@ test('home: demo cards open in a new tab and theme toggles', async ({ page, cont
   await popup.close();
   await page.locator('.theme-toggle').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.goto('/en/');
+  await page.goto('en/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Christian Coronel.');
 });
 
 test('cafe: booking, order with QR, and owner panel', async ({ page }) => {
-  await page.goto('/demos/cafe/');
+  await page.goto('demos/cafe/');
   await page.getByRole('button', { name: 'Agregar Capuchino al pedido' }).click();
   await page.getByRole('button', { name: 'Abrir pedido, 1 productos' }).click();
   await page.getByRole('button', { name: 'Continuar' }).click();
@@ -76,7 +76,7 @@ test('cafe: booking, order with QR, and owner panel', async ({ page }) => {
 });
 
 test('shop: filter, variant, cart, coupon, checkout with QR', async ({ page }) => {
-  await page.goto('/demos/tienda/');
+  await page.goto('demos/tienda/');
   await page.getByRole('searchbox', { name: 'Buscar' }).fill('gorra');
   await expect(page.locator('.nb-card')).toHaveCount(1);
   await page.getByRole('searchbox', { name: 'Buscar' }).fill('');
@@ -109,7 +109,7 @@ test('shop: filter, variant, cart, coupon, checkout with QR', async ({ page }) =
 });
 
 test('inventory: sale decrements stock, validates oversell, edits products', async ({ page }) => {
-  await page.goto('/demos/inventario/');
+  await page.goto('demos/inventario/');
   await page.locator('.sp-side').getByRole('button', { name: 'Caja' }).click();
   await page.getByRole('button', { name: /Agregar Arroz extra 1 kg/ }).click();
   await page.getByRole('button', { name: 'Cobrar', exact: false }).click();
@@ -152,7 +152,7 @@ test('inventory: sale decrements stock, validates oversell, edits products', asy
 
 test('phone mode renders the demo inside a phone frame', async ({ page }) => {
   for (const d of demos) {
-    await page.goto(`/demos/${d}/`);
+    await page.goto(`demos/${d}/`);
     await page.getByRole('button', { name: 'Celular' }).click();
     const frame = page.frameLocator('#demo-phone iframe');
     await expect(frame.locator('body')).toBeVisible();
@@ -174,8 +174,8 @@ test('no horizontal overflow on real phones and tablets', async ({ page }) => {
     }
   }
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const d of demos) { await page.goto(`/demos/${d}/`); await page.waitForTimeout(600); await page.screenshot({ path: `test-results/mobile-${d}.png` }); }
-  await page.goto('/es/'); await page.waitForTimeout(1500); await page.screenshot({ path: 'test-results/mobile-home.png', fullPage: true });
+  for (const d of demos) { await page.goto(`demos/${d}/`); await page.waitForTimeout(600); await page.screenshot({ path: `test-results/mobile-${d}.png` }); }
+  await page.goto('es/'); await page.waitForTimeout(1500); await page.screenshot({ path: 'test-results/mobile-home.png', fullPage: true });
 });
 
 test('accessibility: no serious WCAG A/AA violations', async ({ page }) => {
@@ -191,7 +191,7 @@ test('mobile accessibility including the demo back links', async ({page}) => {
   await page.setViewportSize({width:390,height:820});
   for (const path of pages) {
     await page.goto(path);
-    if (path.startsWith('/demos/')) {
+    if (path.startsWith('demos/')) {
       await expect(page.locator('.dbar-back')).toHaveAccessibleName('Volver al portafolio');
     } else {
       await page.locator('.theme-toggle').click();
@@ -203,14 +203,14 @@ test('mobile accessibility including the demo back links', async ({page}) => {
 });
 
 test('root redirects and 404 works', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await expect(page).toHaveURL(/\/es\/$/);
-  expect((await page.goto('/no-existe/'))?.status()).toBe(404);
+  expect((await page.goto('no-existe/'))?.status()).toBe(404);
 });
 
 test('mobile menu, case study, document search, quote and demo language', async ({ page }) => {
   await page.setViewportSize({width:390,height:820});
-  await page.goto('/en/');
+  await page.goto('en/');
   await page.locator('.menu').click();
   await page.locator('#nav a').first().click();
   await expect(page.locator('#nav')).toBeHidden();
@@ -226,10 +226,10 @@ test('mobile menu, case study, document search, quote and demo language', async 
   const request = page.waitForRequest(req => req.url().startsWith('https://wa.me/'));
   await page.locator('button[value=whatsapp]').click({noWaitAfter:true});
   expect(new URL((await request).url()).searchParams.get('text')).toContain('Store & checkout');
-  await page.goto('/demos/cafe/?lang=en');
+  await page.goto('demos/cafe/?lang=en');
   await expect(page.locator('.dbar-back')).toHaveAccessibleName('Back to portfolio');
   await page.locator('.dbar-back').click();
   await expect(page).toHaveURL(/en\/#work$/);
-  await page.goto('/');
+  await page.goto('./');
   await expect(page).toHaveURL(/en\/$/);
 });

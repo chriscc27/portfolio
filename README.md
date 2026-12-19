@@ -13,7 +13,7 @@ npm run test:e2e  # requiere: npx playwright install chromium
 
 ## Publicación
 
-El portafolio se publica en [chriscc27.github.io](https://chriscc27.github.io/). GitHub Actions comprueba los tipos, genera el sitio y ejecuta las pruebas de Playwright en cada pull request a `main`. Cada push a `main` publica la versión nueva en la misma URL si pasan las verificaciones. El flujo también se puede ejecutar desde la pestaña **Actions**.
+El portafolio se publica en [chriscc27.github.io/portfolio/](https://chriscc27.github.io/portfolio/). GitHub Actions comprueba los tipos, genera el sitio y ejecuta las pruebas de Playwright en cada pull request a `main`. Cada push a `main` publica la versión nueva en la misma URL si pasan las verificaciones. El flujo también se puede ejecutar desde la pestaña **Actions**.
 
 ## Estructura
 
