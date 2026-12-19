@@ -30,6 +30,7 @@
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.10.0",
     "@playwright/test": "^1.56.0",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "typescript": "^5.9.0"
