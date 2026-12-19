@@ -1,0 +1,113 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/instrument-serif/400-italic.css';
+import '../styles/home.css';
+import { Menu, X, Sun, Moon, ArrowUpRight, Download } from '@lucide/astro';
+import { copy, profile, cv, withBase, locales, type Locale } from '../data/content';
+interface Props {
+  lang: Locale;
+  title?: string;
+}
+const { lang, title } = Astro.props;
+const t = copy[lang];
+const home = withBase('/' + lang + '/');
+const url = (path: string) => new URL(path, Astro.site || Astro.url.origin).href;
+const links = ['projects', 'services', 'work', 'about'];
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: url(home),
+  jobTitle: t.role,
+  sameAs: [profile.github, profile.linkedin],
+  address: { '@type': 'PostalAddress', addressLocality: 'La Paz', addressCountry: 'BO' },
+};
+---
+
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090a09" />
+    <title>{title ?? t.title}</title>
+    <meta name="description" content={t.description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    {title ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={url(home)} />
+        {locales.map((code) => (
+          <link rel="alternate" hreflang={code} href={url(withBase('/' + code + '/'))} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={url(withBase('/es/'))} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={url(home)} />
+        <meta property="og:title" content={t.title} />
+        <meta property="og:description" content={t.description} />
+        <meta property="og:locale" content={lang === 'es' ? 'es_BO' : 'en_US'} />
+        <meta property="og:image" content={url(withBase('/share-' + lang + '.jpg'))} />
+        <meta property="og:image:alt" content={profile.name + ' · ' + t.role} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script type="application/ld+json" set:html={JSON.stringify(person)} />
+      </>
+    )}
+    <script is:inline>
+      try {
+        if (localStorage.getItem('cc-theme') === 'light')
+          document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {t.skip}
+    </a>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href={home} aria-label={'cc. ' + profile.name}>
+          cc<span>.</span>
+        </a>
+        <nav id="nav" aria-label={t.menu}>
+          {links.map((id, i) => (
+            <a href={home + '#' + id}>{t.nav[i]}</a>
+          ))}
+          <a href={cv(lang)} download data-event="cv">
+            CV <Download size={15} />
+          </a>
+        </nav>
+        <div class="controls">
+          <nav class="languages" aria-label={t.lang}>
+            {locales.map((code) => (
+              <a
+                href={withBase('/' + code + '/')}
+                lang={code}
+                aria-current={lang === code ? 'page' : undefined}
+              >
+                {code.toUpperCase()}
+              </a>
+            ))}
+          </nav>
+          <button class="theme-toggle" aria-label={t.theme}>
+            <Sun size={19} />
+            <Moon size={19} />
+          </button>
+          <a class="pill outline" href={home + '#contact'}>
+            {t.contact} <ArrowUpRight size={17} />
+          </a>
+          <button class="menu" aria-controls="nav" aria-expanded="false" aria-label={t.menu}>
+            <Menu />
+            <X />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <script>
+      import '../scripts/home';
+    </script>
+  </body>
+</html>

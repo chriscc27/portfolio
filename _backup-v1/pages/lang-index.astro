@@ -1,0 +1,62 @@
+---
+import { getImage } from 'astro:assets';
+import coffee from '../../assets/coffee-v2.png';
+import architecture from '../../assets/architecture-v2.png';
+import thumbnails from '../../assets/cafe-thumbnails-v2.png';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import Profile from '../../components/Profile.astro';
+import SystemIllustration from '../../components/SystemIllustration';
+import ReservationExplorer from '../../components/ReservationExplorer';
+import ProjectPreview from '../../components/ProjectPreview.astro';
+import { locales, copy, profile, projects, projectHref, type Locale, type ProjectKey } from '../../data/content';
+export function getStaticPaths() { return locales.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as Locale;
+const t = copy[lang];
+const architectureImage = await getImage({ src: architecture, width: 1000, format: 'webp', quality: 88 });
+const thumbnailsImage = await getImage({ src: thumbnails, width: 1000, format: 'webp', quality: 82 });
+const coffeeMain = await getImage({ src: coffee, width: 1280, format: 'webp', quality: 83 });
+const steps = lang === 'es' ? ['Elegir horario', 'Comprobar disponibilidad', 'Confirmar reserva'] : ['Choose a time', 'Check availability', 'Confirm booking'];
+---
+<Layout lang={lang} pageClass="home-page">
+  <section class="hero shell" aria-labelledby="hero-heading">
+    <div class="hero-copy">
+      <p class="eyebrow">{t.hero.eyebrow}</p>
+      <h1 id="hero-heading"><span>{t.hero.line1}</span><span>{t.hero.line2}</span><span>{t.hero.line3} <em>{t.hero.accent}</em></span></h1>
+      <p class="hero-intro">{t.hero.intro}</p>
+      <div class="hero-meta"><span><Icon name="pin" size={17}/>{profile.location}</span><span><Icon name="screen" size={18}/>{t.hero.availability}</span></div>
+      <div class="hero-actions"><a class="button button-blue" href="#work">{t.hero.cta}<Icon name="down" size={18}/></a><div class="social-links"><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub<Icon size={14}/></a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<Icon size={14}/></a></div></div>
+    </div>
+    <SystemIllustration lang={lang} illustration={architectureImage.src} client:load />
+  </section>
+  <section id="work" class="featured-work" aria-labelledby="featured-heading">
+    <div class="shell">
+      <div class="section-topline"><p class="eyebrow"><span class="blue-number">01</span>{t.work.label.split(' / ').slice(1).join(' / ')}</p><span class="concept-tag concept-tag-yellow">{t.work.badge}</span></div>
+      <div class="featured-grid">
+        <div class="featured-left">
+          <div class="featured-heading"><h2 id="featured-heading">{t.work.line1}<br/><em>{t.work.line2}</em></h2></div>
+          <ReservationExplorer lang={lang} coffee={coffeeMain.src} thumbnails={thumbnailsImage.src} compact client:visible />
+        </div>
+        <div class="featured-story">
+          <p class="story-handnote" aria-hidden="true">{lang === 'es' ? 'Del diseño a los datos. Todo conecta.' : 'From design to data. It all connects.'}<span>⤵</span></p>
+          <div class="story-item"><Icon name="code" size={26}/><div><h3>{t.work.problemLabel}</h3><p>{t.work.problem}</p></div></div>
+          <div class="story-item"><Icon name="screen" size={26}/><div><h3>{t.work.approachLabel}</h3><p>{t.work.approach}</p></div></div>
+          <div class="story-item"><Icon name="database" size={26}/><div><h3>{t.work.behindLabel}</h3><p>{lang === 'es' ? 'Interfaz · API · Base de datos.' : 'Interface · API · Database.'}</p></div></div>
+          <div class="story-route" aria-hidden="true">{steps.map((step, i) => <div><span>0{i + 1}</span><b>{step}</b></div>)}</div>
+          <a class="button button-blue" href={projectHref(lang, 'cafe')}>{t.work.caseLink}<Icon/></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="other-work shell" aria-labelledby="other-heading">
+    <h2 id="other-heading" class="eyebrow">{t.work.other}</h2>
+    <div class="project-grid">
+      {(['shop', 'inventory'] as ProjectKey[]).map((key, i) => <article class={`project-entry project-${key}`}>
+        <div class="project-entry-heading"><div><h3>0{i + 2} <span>—</span> {key === 'inventory' ? (lang === 'es' ? 'Inventario' : 'Inventory') : projects[lang][key].short}</h3><span class="concept-tag">{t.work.concept}</span></div><a class="text-link" href={projectHref(lang, key)}>{t.work.view}<Icon size={12}/></a></div>
+        <p class="project-subtitle">{projects[lang][key].subtitle}</p>
+        <a href={projectHref(lang, key)} class="project-preview-link" aria-label={`${t.work.view}: ${projects[lang][key].short}`}><ProjectPreview lang={lang} kind={key}/><span class="preview-arrow" aria-hidden="true"><Icon size={26}/></span></a>
+      </article>)}
+    </div>
+  </section>
+  <Profile lang={lang}/>
+</Layout>

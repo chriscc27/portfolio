@@ -1,0 +1,107 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import '../styles/home.css';
+import '../styles/demo.css';
+import { copy, profile, withBase, type Locale } from '../data/content';
+import Icon from '../components/Icon.astro';
+interface Props { lang: Locale; title?: string; description?: string; alternate?: string; pageClass?: string; }
+const { lang, title, description, alternate = withBase(lang === 'es' ? '/en/' : '/es/'), pageClass } = Astro.props;
+const t = copy[lang];
+const other: Locale = lang === 'es' ? 'en' : 'es';
+const home = withBase(`/${lang}/`);
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f0e8" />
+    <title>{title ?? t.title}</title>
+    <meta name="description" content={description ?? t.description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="alternate" hreflang={lang} href={Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.pathname} />
+    <link rel="alternate" hreflang={other} href={Astro.site ? new URL(alternate, Astro.site).href : alternate} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title ?? t.title} />
+    <meta property="og:description" content={description ?? t.description} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_BO' : 'en_US'} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body id="top" class={pageClass}>
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <header class="site-header shell">
+      <a class="wordmark" href={home} aria-label={`${profile.name} — ${lang === 'es' ? 'Inicio' : 'Home'}`}>
+        christian coronel<span>.</span><small>{t.role}</small>
+      </a>
+      <nav class="desktop-nav" aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
+        <a href={`${home}#work`}>{t.nav.work}</a>
+        <a href={`${home}#profile`}>{t.nav.profile}</a>
+        <a href={`${home}#contact`}>{t.nav.contact}<Icon size={14}/></a>
+      </nav>
+      <div class="header-right">
+        <nav class="language-switch" aria-label={t.lang}>
+          <a lang="es" href={lang === 'es' ? Astro.url.pathname : alternate} aria-current={lang === 'es' ? 'page' : undefined}>ES</a>
+          <span aria-hidden="true">/</span>
+          <a lang="en" href={lang === 'en' ? Astro.url.pathname : alternate} aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+        </nav>
+        <button class="mobile-toggle" aria-label={t.menu} aria-expanded="false" aria-controls="mobile-nav" data-open-label={t.menu} data-close-label={t.close}><Icon name="menu"/></button>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" aria-label={lang === 'es' ? 'Navegación móvil' : 'Mobile navigation'} hidden>
+        <a href={`${home}#work`}>{t.nav.work}<Icon/></a>
+        <a href={`${home}#profile`}>{t.nav.profile}<Icon/></a>
+        <a href={`${home}#contact`}>{t.nav.contact}<Icon/></a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer id="contact" class="contact-section">
+      <div class="shell">
+        <p class="eyebrow">{t.footer.label}</p>
+        <div class="contact-main">
+          <div><h2>{t.footer.title}</h2><p>{t.footer.text}</p></div>
+          <a class="button button-paper" href={`mailto:${profile.email}`}>{t.contact}<Icon/></a>
+        </div>
+        <div class:list={['contact-email', { 'contact-email-secondary': pageClass === 'home-page' }]}>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <button class="copy-email" aria-label={t.footer.copy} data-email={profile.email} data-success={t.footer.copied} data-error={t.footer.copyError}><Icon name="copy" size={17}/></button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-signature">Christian Coronel<span>La Paz, Bolivia</span></div>
+          <div class="footer-links"><a href={`mailto:${profile.email}`}>{lang === 'es' ? 'Correo' : 'Email'}<Icon size={15}/></a><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub<Icon size={15}/></a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<Icon size={15}/></a><a href="#top" aria-label={t.footer.top} class="back-top"><Icon name="down" size={18}/></a></div>
+        </div>
+        <p class="colophon">{t.footer.credit}</p>
+      </div>
+    </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.mobile-toggle');
+      const nav = document.querySelector<HTMLElement>('#mobile-nav');
+      function closeMenu() {
+        if (!toggle || !nav) return;
+        nav.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', toggle.dataset.openLabel ?? 'Menu');
+      }
+      toggle?.addEventListener('click', () => {
+        if (!nav || !toggle) return;
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        nav.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', (open ? toggle.dataset.closeLabel : toggle.dataset.openLabel) ?? 'Menu');
+      });
+      nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { closeMenu(); toggle?.focus(); } });
+      matchMedia('(min-width: 760px)').addEventListener('change', closeMenu);
+      const copyButton = document.querySelector<HTMLButtonElement>('.copy-email');
+      copyButton?.addEventListener('click', async () => {
+        const status = document.querySelector<HTMLElement>('.copy-status');
+        if (!status) return;
+        try { await navigator.clipboard.writeText(copyButton.dataset.email ?? ''); status.textContent = copyButton.dataset.success ?? ''; }
+        catch { status.textContent = copyButton.dataset.error ?? ''; }
+      });
+    </script>
+  </body>
+</html>

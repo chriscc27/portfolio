@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import hoodie from '../assets/hoodie.png';
+import coffee from '../assets/coffee-v2.png';
+import shopThumbnails from '../assets/shop-thumbnails-v2.png';
+import { copy, type Locale, type ProjectKey } from '../data/content';
+interface Props { lang: Locale; kind: ProjectKey; large?: boolean; }
+const { lang, kind, large = false } = Astro.props;
+const t = copy[lang].previews;
+---
+{kind === 'shop' ? (
+  <div class:list={['project-preview shop-preview', {large}]} role="img" aria-label={t.shop}>
+    <div class="preview-top"><b>nébula<span>®</span></b><span>{t.collection}</span><span aria-hidden="true">↗</span></div>
+    <div class="shop-scene">
+      <Image src={hoodie} alt="" widths={[480, 800, 1120]} sizes="(max-width: 760px) 90vw, 50vw" format="webp" quality={82} loading="lazy" />
+      <div class="shop-copy"><span>EVERYDAY / 001</span><p>{t.apparel}</p><div class="shop-line"/><small>{lang === 'es' ? 'Básicos atemporales para una vida en movimiento.' : 'Timeless essentials for a life in motion.'}</small><span class="shop-collection-label">{lang === 'es' ? 'Ver colección' : 'View collection'}</span></div>
+      <div class="shop-caption"><span>{lang === 'es' ? 'Sudadera esencial' : 'Essential hoodie'}</span><span>01 — 03</span></div>
+    </div>
+    <div class="shop-thumbnails"><Image src={shopThumbnails} alt="" widths={[600,1000]} sizes="(max-width: 760px) 90vw, 50vw" format="webp" quality={82} loading="lazy"/></div>
+  </div>
+) : kind === 'inventory' ? (
+  <div class:list={['project-preview inventory-preview', {large}]} role="img" aria-label={t.inventory}>
+    <div class="inventory-sidebar"><span class="inventory-symbol">◈</span>{(lang === 'es' ? ['Inicio','Productos','Movimientos','Reportes','Ajustes'] : ['Home','Products','Movements','Reports','Settings']).map((label, i) => <span class={i === 0 ? 'sidebar-selected' : ''}><b>{['⌂','▤','⇄','▧','⚙'][i]}</b><small>{label}</small></span>)}</div>
+    <div class="inventory-main">
+      <div class="inventory-top"><b>{t.inventoryName}</b><span class="inventory-avatar">CC</span></div>
+      <div class="inventory-title"><strong>{t.summary}</strong><span>{t.demo}</span></div>
+      <div class="inventory-stats">{[[t.products,'24'],[t.moves,'03'],[t.low,'02']].map(([label,value]) => <div><small>{label}</small><b>{value}</b></div>)}</div>
+      <div class="inventory-chart"><span>{t.activity}</span><div>{[38, 64, 43, 81, 56, 72, 48, 95, 62, 84, 67, 91].map((h, i) => <i style={`height:${h}%;--bar-index:${i}`}/>)}</div><p><span>{lang === 'es' ? 'Lun' : 'Mon'}</span><span>{lang === 'es' ? 'Mié' : 'Wed'}</span><span>{lang === 'es' ? 'Vie' : 'Fri'}</span><span>{lang === 'es' ? 'Dom' : 'Sun'}</span></p></div>
+      <table class="inventory-table"><thead><tr>{t.table.map(h => <th>{h}</th>)}</tr></thead><tbody>{t.items.map((item, i) => <tr><td>{item}</td><td>{[120,45,3][i]}</td><td><span class={i === 2 ? 'stock-low' : ''}>{i === 2 ? t.lowStock : t.ok}</span></td></tr>)}</tbody></table>
+    </div>
+  </div>
+) : (
+  <div class:list={['project-preview cafe-preview', {large}]} role="img" aria-label={t.cafe}>
+    <div class="preview-top"><b>La Cima</b><span>CAFÉ</span><span>↗</span></div>
+    <Image src={coffee} alt="" widths={[640,960,1440]} sizes="(max-width: 760px) 90vw, 60vw" format="webp" quality={82}/>
+    <div class="cafe-preview-copy"><p>{lang === 'es' ? 'Un momento para disfrutar.' : 'A moment to enjoy.'}</p><span>LA CIMA / SPECIALTY COFFEE</span></div>
+  </div>
+)}

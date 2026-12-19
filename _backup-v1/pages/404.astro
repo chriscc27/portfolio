@@ -1,0 +1,7 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../data/content';
+---
+<Layout lang="es" title="404 — Christian Coronel" alternate={withBase('/en/')}>
+  <section class="not-found shell"><p class="eyebrow">404 / Fuera del mapa</p><h1>Esta ruta todavía<br/>no lleva a ningún lado.</h1><p lang="en">This page could not be found.</p><div><a class="button button-blue" href={withBase('/es/')}>Volver al portafolio ↗</a><a class="text-link" href={withBase('/en/')} lang="en">English portfolio ↗</a></div></section>
+</Layout>

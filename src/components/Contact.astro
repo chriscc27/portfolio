@@ -1,0 +1,210 @@
+---
+import { ArrowUpRight, Copy, Mail, Plus } from '@lucide/astro';
+import { siWhatsapp } from 'simple-icons';
+import { profile, cv, copy, type Locale } from '../data/content';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const processSteps = es
+  ? [
+      ['Conversamos', 'Me cuentas qué necesitas resolver, quién usará el producto y cómo lo haces hoy.'],
+      ['Definimos el alcance', 'Acordamos las funciones prioritarias, el presupuesto y los plazos.'],
+      ['Diseño y desarrollo', 'Comparto avances para que puedas probar el producto y darme tu opinión.'],
+      [
+        'Entrega y lanzamiento',
+        'Revisamos los flujos, hacemos ajustes y coordinamos la publicación y el soporte.',
+      ],
+    ]
+  : [
+      ['Discovery', 'Tell me what you want to solve, who will use the product and how you work today.'],
+      ['Scope', 'We agree on priorities, budget and deadlines.'],
+      ['Design and development', 'I share progress so you can test the product and give feedback.'],
+      [
+        'Delivery and launch',
+        'We test the workflows, refine the product and plan deployment and support.',
+      ],
+    ];
+const faq = es
+  ? [
+      [
+        '¿Cuánto cuesta un proyecto?',
+        'Preparo una cotización según las funcionalidades, el diseño y las integraciones. Cuéntame qué necesitas y si ya tienes un presupuesto.',
+      ],
+      [
+        '¿Cuánto tarda el desarrollo?',
+        'Depende del alcance. Antes de comenzar acordamos etapas, fechas de revisión y un plazo de entrega.',
+      ],
+      [
+        '¿Puedes mejorar un sistema existente?',
+        'Sí. Primero revisamos la tecnología, el estado del código y los cambios que necesitas para estimar el trabajo.',
+      ],
+      [
+        '¿Trabajas fuera de Bolivia?',
+        'Sí, trabajo de forma remota y podemos acordar reuniones según tu zona horaria.',
+      ],
+      [
+        '¿Ofreces mantenimiento?',
+        'Podemos acordar soporte, actualizaciones y mantenimiento al definir la propuesta. También aclaramos los costos de alojamiento y servicios externos.',
+      ],
+      [
+        '¿Puedes integrar IA en mi negocio?',
+        'Sí. Podemos empezar con una tarea concreta, como responder consultas sobre tus documentos, y evaluar la calidad de las respuestas con ejemplos de tu equipo.',
+      ],
+    ]
+  : [
+      [
+        'How much does a project cost?',
+        'I quote per project based on features, design and integrations. Tell me about your goals and any budget you have in mind.',
+      ],
+      [
+        'How long will it take?',
+        'It depends on scope. We agree on milestones, review dates and a delivery schedule before starting.',
+      ],
+      [
+        'Can you improve existing software?',
+        'Yes. We review the technology, codebase and requested changes before estimating the work.',
+      ],
+      [
+        'Do you work outside Bolivia?',
+        'Yes, I work remotely and can schedule meetings around your time zone.',
+      ],
+      [
+        'Do you offer maintenance?',
+        'We can agree on support, updates and maintenance in the proposal. We also clarify hosting and third-party costs.',
+      ],
+      [
+        'Can you integrate AI into my business?',
+        'Yes. We can start with a specific task like answering questions about your documents and test the results with examples from your team.',
+      ],
+    ];
+const topics = es
+  ? [
+      'Página web',
+      'Tienda online',
+      'Sistema a medida',
+      'Aplicación móvil',
+      'Inteligencia artificial',
+      'Integración',
+      'Oferta laboral',
+      'Otro',
+    ]
+  : [
+      'Website',
+      'Online store',
+      'Custom software',
+      'Mobile app',
+      'Artificial intelligence',
+      'Integration',
+      'Job offer',
+      'Other',
+    ];
+---
+
+<section class="wrap block split">
+  <div>
+    <h2>
+      {es ? 'Cómo' : 'How I'} <em>{es ? 'trabajo' : 'work'}</em>
+    </h2>
+    <ol>
+      {processSteps.map(([title, line]) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{line}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div>
+    <h2>
+      {es ? 'Preguntas' : 'Common'} <em>{es ? 'frecuentes' : 'questions'}</em>
+    </h2>
+    {faq.map(([q, a]) => (
+      <details>
+        <summary>
+          {q}
+          <Plus size={18} />
+        </summary>
+        <p>{a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+<section id="contact" class="wrap block split">
+  <div>
+    <h2>
+      {es ? '¿Trabajamos' : 'Let’s work'} <em>{es ? 'juntos?' : 'together.'}</em>
+    </h2>
+    <p>
+      {es
+        ? 'Cuéntame tu idea o háblame de una oportunidad en tu equipo.'
+        : 'Tell me about your idea or a position on your team.'}
+    </p>
+    <div class="actions">
+      <a class="pill" href={profile.whatsapp} data-event="whatsapp">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+          <path d={siWhatsapp.path} />
+        </svg>
+        WhatsApp
+      </a>
+      <a class="text-link" href={'mailto:' + profile.email} data-event="email">
+        Email <ArrowUpRight size={18} />
+      </a>
+    </div>
+    <button class="copy" data-email={profile.email} aria-label={(es ? 'Copiar correo ' : 'Copy email ') + profile.email}>
+      {profile.email}
+      <Copy size={17} />
+    </button>
+    <output aria-live="polite"></output>
+    <div class="recruit">
+      <h3>{es ? '¿Buscas talento?' : 'Hiring?'}</h3>
+      <a href={cv(lang)} data-event="cv" download>
+        {copy[lang].resume} ↓
+      </a>
+      <a href={profile.linkedin} data-event="linkedin">
+        LinkedIn ↗
+      </a>
+    </div>
+  </div>
+  <form id="inquiry" data-email={profile.email} data-wa={profile.whatsapp}>
+    <label>
+      {es ? 'Nombre' : 'Name'}
+      <input name="person" autocomplete="name" required maxlength="80" pattern=".*\S.*" />
+    </label>
+    <label>
+      {es ? 'Correo' : 'Email'}
+      <input name="email" type="email" autocomplete="email" required maxlength="120" />
+    </label>
+    <label>
+      {es ? 'Tipo de consulta' : 'Enquiry type'}
+      <select name="topic">
+        {topics.map((topic) => (
+          <option>{topic}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      {es ? 'Presupuesto (opcional)' : 'Budget (optional)'}
+      <input name="budget" maxlength="50" />
+    </label>
+    <label class="wide">
+      {es ? 'Mensaje' : 'Message'}
+      <textarea rows="4" name="message" required maxlength="600"></textarea>
+    </label>
+    <p class="wide">
+      {es
+        ? 'Elige dónde abrir el borrador. Podrás revisarlo antes de enviarlo.'
+        : 'Choose where to open your draft. You can review it before sending.'}
+    </p>
+    <div class="actions wide">
+      <button class="pill" value="whatsapp">
+        WhatsApp <ArrowUpRight size={17} />
+      </button>
+      <button class="pill outline" value="email">
+        <Mail size={17} />
+        {es ? 'Correo' : 'Email'}
+      </button>
+    </div>
+  </form>
+</section>

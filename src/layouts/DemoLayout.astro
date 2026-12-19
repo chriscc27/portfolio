@@ -1,0 +1,67 @@
+---
+import '../styles/shell.css';
+import { quote, withBase } from '../data/content';
+interface Props { title: string; name: string; description: string; themeColor: string; accent?: string; }
+const { title, name, description, themeColor, accent = '#fff' } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content={themeColor} />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <script is:inline>
+      if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');
+    </script>
+  </head>
+  <body style={`--shell-accent:${accent};--shell-bg:${themeColor}`}>
+    <div class="dbar" role="region" aria-label="Controles de la demo">
+      <a class="dbar-back" aria-label="Volver al portafolio" data-en={withBase('/en/#work')} href={withBase('/es/#work')}><span aria-hidden="true">←</span><span class="dbar-back-t">Portafolio</span></a>
+      <p class="dbar-name"><i aria-hidden="true"></i><b>{name}</b><span>demo · datos ficticios</span></p>
+      <a class="dbar-quote" href={quote('es','desarrollo similar a '+name)} data-en={quote('en','a solution like '+name)}>Cotizar ↗</a>
+      <div class="dbar-mode" role="group" aria-label="Formato de vista">
+        <button type="button" data-mode="desktop" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Escritorio</span></button>
+        <button type="button" data-mode="phone" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span>Celular</span></button>
+      </div>
+    </div>
+    <div id="demo-desktop"><slot /></div>
+    <div id="demo-phone" hidden>
+      <div class="phone-wrap"><div class="phone"><div class="phone-notch" aria-hidden="true"></div><iframe title={`Vista de celular de ${name}`} data-src="?embed=1"></iframe></div></div>
+    </div>
+    <script is:inline>
+      (function () {
+        if (new URLSearchParams(location.search).get('lang') === 'en') {
+          const back = document.querySelector('.dbar-back');
+          back.href = back.dataset.en;
+          back.setAttribute('aria-label','Back to portfolio');
+          back.lastElementChild.textContent = 'Portfolio';
+          const quote = document.querySelector('.dbar-quote');
+          quote.href = quote.dataset.en;
+          quote.textContent = 'Get a quote ↗';
+        }
+        var desktop = document.getElementById('demo-desktop'), phone = document.getElementById('demo-phone');
+        var buttons = document.querySelectorAll('.dbar-mode button');
+        var frame = phone.querySelector('iframe'), wrap = phone.querySelector('.phone-wrap');
+        function fit() {
+          var avail = innerHeight - 48 - 36, scale = Math.min(1, avail / 860);
+          wrap.style.setProperty('--s', scale);
+          wrap.style.height = Math.round(860 * scale) + 'px';
+          wrap.style.width = Math.round(412 * scale) + 'px';
+        }
+        function set(mode) {
+          var isPhone = mode === 'phone';
+          buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); });
+          desktop.hidden = isPhone; phone.hidden = !isPhone;
+          document.body.classList.toggle('is-phone-mode', isPhone);
+          if (isPhone) { if (!frame.src || frame.src === 'about:blank') frame.src = location.pathname + '?embed=1'; fit(); scrollTo(0, 0); }
+        }
+        buttons.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.mode); }); });
+        addEventListener('resize', fit);
+      })();
+    </script>
+  </body>
+</html>

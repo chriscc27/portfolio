@@ -1,0 +1,18 @@
+---
+import { getImage } from 'astro:assets';
+import coffee from '../../assets/coffee-v2.png';
+import thumbs from '../../assets/cafe-thumbnails-v2.png';
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import CafeApp from '../../components/CafeApp';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/space-grotesk';
+import '../../styles/cafe.css';
+const [hero, gallery] = await Promise.all([
+  getImage({ src: coffee, width: 1400, format: 'webp', quality: 80 }),
+  getImage({ src: thumbs, width: 1800, format: 'webp', quality: 80 }),
+]);
+---
+<DemoLayout title="La Cima — Café de especialidad · Demo" name="La Cima" description="Demo: carta, reservas y pedidos con QR de una cafetería de La Paz." themeColor="#1a110b" accent="#e0a35a">
+  <CafeApp client:only="react" hero={hero.src} gallery={gallery.src} />
+</DemoLayout>

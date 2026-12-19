@@ -1,0 +1,17 @@
+---
+interface Props { name?: string; size?: number; class?: string; }
+const { name = 'arrow', size = 20, class: className } = Astro.props;
+const paths: Record<string, string> = {
+  arrow: 'M7 17 17 7M7 7h10v10', down: 'M12 4v16m-7-7 7 7 7-7',
+  pin: 'M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  screen: 'M3 3h18v14H3zM1 21h22M9 17v4m6-4v4',
+  code: 'm8 5-6 7 6 7M16 5l6 7-6 7M14 2l-4 20',
+  database: 'M21 5c0 2-4 4-9 4S3 7 3 5s4-4 9-4 9 2 9 4ZM3 5v14c0 2 4 4 9 4s9-2 9-4V5M3 12c0 2 4 4 9 4s9-2 9-4',
+  mobile: 'M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2ZM9 4h6M11 20h2',
+  globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z',
+  mail: 'M2 5h20v14H2zM2 5l10 8L22 5', copy: 'M9 8h12v14H9zM5 17H2V2h12v3',
+  check: 'm5 12 4 4L19 6', menu: 'M3 6h18M3 12h18M3 18h18',
+  back: 'M20 12H4m7-7-7 7 7 7', sun: 'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+};
+---
+<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name] ?? paths.arrow}/></svg>

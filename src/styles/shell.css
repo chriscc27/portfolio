@@ -1,0 +1,40 @@
+/* Shared demo chrome: the thin bar + the phone frame. Each demo owns its own look. */
+:root { --bar-h: 48px; }
+html.embed { --bar-h: 34px; }
+html.embed body { padding-top: 34px; background: var(--shell-bg, #111); }
+html.embed body::before { content: ''; position: fixed; z-index: 5000; left: 0; right: 0; top: 0; height: 34px; background: var(--shell-bg, #111); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100dvh; }
+.dbar { position: sticky; top: 0; z-index: 2000; height: var(--bar-h); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 14px; background: #0c0c0e; color: #f4f4f5; font: 500 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; border-bottom: 1px solid rgba(255,255,255,.1); }
+html.embed .dbar { display: none; }
+.dbar a, .dbar button { color: inherit; }
+.dbar-back { display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #d4d4d8; }
+.dbar-back:hover { background: rgba(255,255,255,.1); color: #fff; }
+.dbar-name { display: flex; align-items: center; gap: 8px; margin: 0; min-width: 0; white-space: nowrap; }
+.dbar-name i { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,.2); }
+.dbar-name span { color: #a1a1aa; overflow: hidden; text-overflow: ellipsis; }
+.dbar-mode { display: flex; padding: 3px; border-radius: 10px; background: rgba(255,255,255,.08); }
+.dbar-mode button { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 0; border-radius: 8px; background: none; font: inherit; cursor: pointer; color: #b4b4bc; }
+.dbar-mode button[aria-pressed='true'] { background: #f4f4f5; color: #0c0c0e; }
+.dbar button:focus-visible, .dbar a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 720px) {
+  :root { --bar-h: 44px; }
+  .dbar-mode, .dbar-name span, .dbar-back-t { display: none; }
+  .dbar-name { margin-right: auto; }
+}
+@media (max-width: 480px) { .dbar-name { display: none; } .dbar { justify-content: flex-start; } }
+
+#demo-phone { min-height: calc(100dvh - var(--bar-h)); display: grid; place-items: center; padding: 18px; background: radial-gradient(circle at 50% 30%, #2a2a31, #0b0b0d 70%); }
+#demo-phone[hidden], #demo-desktop[hidden] { display: none; }
+.phone-wrap { position: relative; }
+.phone { position: absolute; left: 0; top: 0; width: 412px; height: 860px; padding: 11px; border-radius: 58px; background: #18181b; box-shadow: 0 0 0 2px #3f3f46, 0 0 0 7px #0a0a0b, 0 40px 90px -20px rgba(0,0,0,.8); transform: scale(var(--s, 1)); transform-origin: top left; }
+.phone iframe { width: 390px; height: 838px; border: 0; border-radius: 47px; background: #fff; display: block; }
+.phone-notch { position: absolute; z-index: 2; left: 50%; top: 22px; width: 96px; height: 26px; margin-left: -48px; border-radius: 99px; background: #000; pointer-events: none; }
+@media (max-width: 720px) { .dbar-mode { display: none; } }
+.dbar .dbar-quote { color: #c3fb43; text-decoration:none; white-space:nowrap; padding:9px; }
+@media(max-width:720px) {
+  .dbar { gap:4px; padding:0 8px }
+  .dbar-name { display:flex; }
+  .dbar-name b { overflow:hidden; text-overflow:ellipsis }
+}

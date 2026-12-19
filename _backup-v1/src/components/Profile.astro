@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { copy, type Locale } from '../data/content';
+interface Props { lang: Locale; }
+const { lang } = Astro.props;
+const t = copy[lang].profile;
+const technologies = ['React · Vue · TypeScript', 'Node.js · Express · PostgreSQL', 'Flutter · Dart · React Native', 'Git · Docker · AWS'];
+---
+<section id="profile" class="profile-section shell">
+  <div class="profile-bio"><p class="eyebrow">{t.label}</p><h2>{t.title1}<br/><span>{t.title2}</span></h2><p>{t.bio}</p><div class="language-note"><Icon name="globe" size={17}/><span>{t.languages}</span></div></div>
+  <div class="profile-capabilities">
+    <p class="eyebrow">{t.skills}</p>
+    <div class="skills-grid">{t.groups.map((name, i) => <div class="skill"><Icon name={['screen','database','mobile','code'][i]} size={26}/><h3>{name}</h3><p class="skill-tech">{technologies[i]}</p><p>{t.descriptions[i]}</p></div>)}</div>
+    <div class="method"><p class="eyebrow">{t.method}</p><div class="method-steps">{t.steps.map((name, i) => <div><span class="method-number">0{i + 1}</span><h3>{name}</h3><p>{t.stepTexts[i]}</p></div>)}</div></div>
+  </div>
+</section>

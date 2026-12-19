@@ -1,0 +1,10 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import StockApp from '../../components/StockApp';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../../styles/stock.css';
+---
+<DemoLayout title="StockPro — Inventario y caja · Demo" name="StockPro" description="Demo: sistema de inventario, caja y reportes para un minimarket boliviano." themeColor="#0b1b20" accent="#2dd4bf">
+  <StockApp client:only="react" />
+</DemoLayout>

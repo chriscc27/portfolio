@@ -1,0 +1,31 @@
+---
+import { getImage } from 'astro:assets';
+import coffee from '../../../assets/coffee-v2.png';
+import hoodie from '../../../assets/hoodie.png';
+import triptych from '../../../assets/shop-thumbnails-v2.png';
+import Layout from '../../../layouts/Layout.astro';
+import Icon from '../../../components/Icon.astro';
+import DemoWorkbench from '../../../components/DemoWorkbench';
+import { locales, projectKeys, projectSlugs, projectHref, projects, copy, withBase, type Locale, type ProjectKey } from '../../../data/content';
+export function getStaticPaths() { return locales.flatMap(lang => projectKeys.map(key => ({ params: { lang, section: lang === 'es' ? 'proyectos' : 'projects', slug: projectSlugs[lang][key] }, props: { projectKey: key } }))); }
+const lang = Astro.params.lang as Locale;
+const key = Astro.props.projectKey as ProjectKey;
+const project = projects[lang][key];
+const t = copy[lang].detail;
+const alternate = projectHref(lang === 'es' ? 'en' : 'es', key);
+const [coffeeImage, hoodieImage, triptychImage] = await Promise.all([
+  getImage({ src: coffee, width: 1280, format: 'webp', quality: 83 }),
+  getImage({ src: hoodie, width: 800, format: 'webp', quality: 82 }),
+  getImage({ src: triptych, width: 1200, format: 'webp', quality: 82 }),
+]);
+---
+<Layout lang={lang} title={`${project.name} — ${project.short} | Christian Coronel`} description={project.approach} alternate={alternate}>
+  <div class="case-page shell">
+    <a class="back-link text-link" href={withBase(`/${lang}/#work`)}><Icon name="back" size={17}/>{t.back}</a>
+    <header class="case-header"><p class="eyebrow">{t.label} / 0{projectKeys.indexOf(key) + 1}</p><h1>{project.title}</h1><div><span>{project.name}</span><span class="concept-tag">{t.status}</span></div></header>
+    <div class="case-visual"><DemoWorkbench lang={lang} kind={key} coffee={coffeeImage.src} hoodie={hoodieImage.src} triptych={triptychImage.src} client:load/></div>
+    <p class="case-notice"><span aria-hidden="true">↳</span>{t.notice}</p>
+    <div class="case-body"><div class="case-narrative"><section><p class="eyebrow">01</p><h2>{t.problem}</h2><p>{project.problem}</p></section><section><p class="eyebrow">02</p><h2>{t.approach}</h2><p>{project.approach}</p></section><section><p class="eyebrow">03</p><h2>{t.features}</h2><ul>{project.features.map(feature => <li>{feature}</li>)}</ul></section></div><aside class="case-aside"><div><h2>{t.stack}</h2><div class="stack-tags">{project.stack.map(tech => <span>{tech}</span>)}</div></div><div><h2>{t.statusTitle}</h2><p>{project.status}</p></div><div><h2>{t.next}</h2><p>{project.next}</p></div></aside></div>
+    <nav class="case-more" aria-label={t.other}><p class="eyebrow">{t.other}</p>{projectKeys.filter(other => other !== key).map(other => <a href={projectHref(lang, other)}>{projects[lang][other].short}<Icon/></a>)}</nav>
+  </div>
+</Layout>

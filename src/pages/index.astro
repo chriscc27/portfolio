@@ -1,0 +1,26 @@
+---
+import { withBase } from '../data/content';
+const spanish = withBase('/es/');
+const english = withBase('/en/');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Christian Coronel</title>
+    <script define:vars={{ spanish, english }}>
+      let destination = spanish;
+      try {
+        if (localStorage.getItem('cc-lang') === 'en') destination = english;
+      } catch {}
+      location.replace(destination + location.search + location.hash);
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content={'0;url=' + spanish} />
+    </noscript>
+  </head>
+  <body>
+    <a href={spanish}>Español</a> <a href={english}>English</a>
+  </body>
+</html>

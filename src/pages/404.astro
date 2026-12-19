@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { copy, withBase } from '../data/content';
+const t = copy.es.notFound;
+---
+<Layout lang="es" title="404 — Christian Coronel">
+  <section class="hero" style="min-height:100svh">
+    <div class="hero-inner">
+      <p class="kicker">404</p>
+      <h1><span class="line"><span class="line-in"><em>{t.title}</em></span></span></h1>
+      <div class="hero-foot"><a class="pill" href={withBase('/es/')}>{t.back}<span aria-hidden="true">↗</span></a><a class="pill" href={withBase('/en/')} lang="en">English portfolio</a></div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,128 @@
+---
+import { Image } from 'astro:assets';
+import {
+  PanelsTopLeft,
+  ShoppingBag,
+  Database,
+  Smartphone,
+  MessagesSquare,
+  Workflow,
+  ArrowUpRight,
+} from '@lucide/astro';
+import cafe from '../assets/demo-cafe.png';
+import shop from '../assets/demo-tienda.png';
+import stock from '../assets/demo-inventario.png';
+import { demos, withBase, quote, type Locale } from '../data/content';
+import SearchDemo from './SearchDemo.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const icons = [PanelsTopLeft, ShoppingBag, Database, Smartphone, MessagesSquare, Workflow];
+const images = [cafe, shop, stock];
+const services = es
+  ? [
+      [
+        'Páginas web',
+        'Presenta tu negocio, muestra tu trabajo y recibe consultas desde cualquier dispositivo.',
+      ],
+      ['Tiendas online', 'Vende con un catálogo, carrito, opciones de envío e integración de pagos.'],
+      [
+        'Sistemas a medida',
+        'Organiza reservas, ventas, inventario y permisos en un panel para tu equipo.',
+      ],
+      ['Aplicaciones móviles', 'Lleva tu servicio al celular con una app en Flutter o React Native.'],
+      [
+        'Inteligencia artificial',
+        'Crea un asistente que responda preguntas a partir de tus documentos.',
+      ],
+      ['APIs e integraciones', 'Conecta sistemas y automatiza el paso de datos entre tus herramientas.'],
+    ]
+  : [
+      ['Websites', 'Introduce your business, showcase your work and receive enquiries on any device.'],
+      [
+        'Online stores',
+        'Sell with a product catalogue, cart, shipping options and payment integrations.',
+      ],
+      ['Custom software', 'Manage bookings, sales, inventory and permissions from one dashboard.'],
+      ['Mobile apps', 'Bring your service to mobile with a Flutter or React Native app.'],
+      ['Artificial intelligence', 'Build an assistant that answers questions using your documents.'],
+      ['APIs and integrations', 'Connect your systems and automate data transfers between tools.'],
+    ];
+---
+
+<section id="services" class="wrap block">
+  <p class="eyebrow">{es ? 'Servicios freelance' : 'Freelance services'}</p>
+  <h2>
+    {es ? '¿Qué puedo desarrollar' : 'What can I build'} <em>{es ? 'para ti?' : 'for you?'}</em>
+  </h2>
+  <div class="grid services">
+    {services.map(([name, desc], i) => {
+      const Icon = icons[i];
+      return (
+        <article>
+          <Icon size={28} />
+          <h3>{name}</h3>
+          <p>{desc}</p>
+          <a
+            class="text-link"
+            href={quote(lang, name.toLowerCase())}
+            data-event="service"
+            aria-label={(es ? 'Cotizar ' : 'Request a quote for ') + name}
+          >
+            {es ? 'Cotizar' : 'Request a quote'}
+            <ArrowUpRight size={16} />
+          </a>
+        </article>
+      );
+    })}
+  </div>
+</section>
+<section class="wrap block" id="work">
+  <h2>
+    {es ? 'Demos' : 'Interactive'} <em>{es ? 'interactivas' : 'demos'}</em>
+  </h2>
+  <p class="sub">
+    {es
+      ? 'Prueba los flujos de cada negocio con datos ficticios y pagos simulados.'
+      : 'Try these Spanish-language apps with sample data and simulated payments.'}
+  </p>
+  <div class="grid demos">
+    {demos.map((d, i) => (
+      <article class="card">
+        <a
+          class="open"
+          data-event="demo-open"
+          href={withBase('/demos/' + d.key + '/') + (es ? '' : '?lang=en')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Image
+            src={images[i]}
+            alt=""
+            widths={[400, 480, 680, 800, 1200]}
+            sizes="(max-width:760px) 90vw, 30vw"
+            format="webp"
+          />
+          <h3>
+            {d.name}
+            <ArrowUpRight aria-hidden="true" />
+          </h3>
+          <span class="sr">{es ? 'Abrir demo en otra pestaña' : 'Open demo in a new tab'}</span>
+        </a>
+        <p>{d[lang]}</p>
+        <a
+          class="text-link"
+          data-event="demo-quote"
+          aria-label={(es ? 'Quiero algo similar a ' : 'I want something similar to ') + d.name}
+          href={quote(lang, (es ? 'desarrollo similar a ' : 'a solution like ') + d.name)}
+        >
+          {es ? 'Quiero algo similar' : 'I want something similar'}
+          <ArrowUpRight size={16} />
+        </a>
+      </article>
+    ))}
+  </div>
+  <SearchDemo lang={lang} />
+</section>

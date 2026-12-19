@@ -1,0 +1,155 @@
+---
+import { Image } from 'astro:assets';
+import {
+  ArrowDown,
+  ArrowUpRight,
+  ArrowUp,
+  Download,
+  MapPin,
+  Mail,
+  Plus,
+  RadioTower,
+  GraduationCap,
+  ScanLine,
+} from '@lucide/astro';
+import { siGithub } from 'simple-icons';
+import mountain from '../../assets/illimani.png';
+import Layout from '../../layouts/Layout.astro';
+import Services from '../../components/Services.astro';
+import About from '../../components/About.astro';
+import Contact from '../../components/Contact.astro';
+import { locales, copy, profile, cv, type Locale } from '../../data/content';
+import { projects } from '../../data/projects';
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Locale;
+const t = copy[lang];
+const es = lang === 'es';
+const icons = [RadioTower, GraduationCap, ScanLine];
+---
+
+<Layout lang={lang}>
+  <section class="hero wrap" aria-labelledby="name">
+    <div class="hero-copy">
+      <p class="status">
+        <i></i>
+        {t.status}
+      </p>
+      <h1 id="name">
+        Christian{' '}
+        <em>
+          Coronel<span>.</span>
+        </em>
+      </h1>
+      <p class="role">{t.role}</p>
+      <p class="lead">{t.intro}</p>
+      <div class="actions">
+        <a class="pill" href="#projects">
+          {t.work}
+          <ArrowDown size={18} />
+        </a>
+        <a class="pill outline" href={cv(lang)} download data-event="cv">
+          {t.resume}
+          <Download size={17} />
+        </a>
+      </div>
+      <div class="social">
+        <a href={profile.github} data-event="github">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d={siGithub.path} />
+          </svg>
+          GitHub
+        </a>
+        <a href={profile.linkedin} data-event="linkedin">
+          <b aria-hidden="true">in</b>LinkedIn
+        </a>
+        <a href={'mailto:' + profile.email} data-event="email">
+          <Mail size={18} />
+          Email
+        </a>
+      </div>
+    </div>
+    <figure>
+      <Image
+        src={mountain}
+        widths={[480, 640, 800, 1000, 1250, 1536]}
+        sizes="(max-width: 760px) 100vw, 58vw"
+        format="webp"
+        quality={80}
+        alt=""
+        priority
+      />
+      <figcaption>
+        <MapPin size={15} />
+        {profile.location}
+      </figcaption>
+    </figure>
+  </section>
+  <section id="projects" class="wrap block">
+    <h2>
+      {es ? 'Proyectos' : 'Selected'} <em>{es ? 'destacados' : 'projects'}</em>
+    </h2>
+    {projects.map((project, i) => {
+      const p = project[lang];
+      const Icon = icons[i];
+      return (
+        <details class="case">
+          <summary>
+            <span class="symbol">
+              <Icon size={30} />
+            </span>
+            <span class="project-name">
+              <small>
+                {project.year} · {p.role}
+              </small>
+              <strong>{project.name}</strong>
+            </span>
+            <span class="summary">{p.summary}</span>
+            <span class="expand">
+              <Plus size={22} />
+            </span>
+          </summary>
+          <div class="story">
+            <div>
+              <h3>{es ? 'El reto' : 'The challenge'}</h3>
+              <p>{p.problem}</p>
+            </div>
+            <div>
+              <h3>{es ? 'Mi aporte' : 'My contribution'}</h3>
+              <ul>
+                {p.work.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>{es ? 'Resultado' : 'Outcome'}</h3>
+              <p>{p.result}</p>
+            </div>
+            <div class="tags">
+              {project.tech.map((tech) => (
+                <span>{tech}</span>
+              ))}
+            </div>
+          </div>
+        </details>
+      );
+    })}
+  </section>
+  <Services lang={lang} />
+  <About lang={lang} />
+  <Contact lang={lang} />
+  <footer class="wrap">
+    <span>© {new Date().getFullYear()} Christian Coronel · La Paz, Bolivia</span>
+    <a href={profile.github}>
+      GitHub <ArrowUpRight size={14} />
+    </a>
+    <a href={profile.linkedin}>
+      LinkedIn <ArrowUpRight size={14} />
+    </a>
+    <a href="#main">
+      {es ? 'Volver arriba' : 'Back to top'} <ArrowUp size={16} />
+    </a>
+  </footer>
+</Layout>

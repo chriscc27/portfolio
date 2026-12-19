@@ -1,0 +1,160 @@
+---
+import { Download } from '@lucide/astro';
+import { siReact, siNodedotjs, siFlutter, siPostgresql, siPython, siDocker } from 'simple-icons';
+import { cv, copy, profile, type Locale } from '../data/content';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const stats = es
+  ? [
+      ['88.51/100', 'Promedio general'],
+      ['5 semestres', 'Beca Bachiller Plata'],
+      ['2024 y 2025', 'Participación en ICPC Bolivia'],
+    ]
+  : [
+      ['88.51/100', 'Overall average'],
+      ['5 semesters', 'Bachiller Plata scholarship'],
+      ['2024 and 2025', 'ICPC Bolivia participation'],
+    ];
+const history = es
+  ? [
+      [
+        '2023 – 2027 · Egreso previsto',
+        'Ingeniería de Sistemas',
+        'Universidad Católica Boliviana «San Pablo». Último semestre en 2026.',
+      ],
+      [
+        '2025 · Segundo semestre',
+        'Beca Comunidad · Vicerrectorado UCB',
+        'Apoyé durante cuatro meses la gestión documental y la actualización de registros de convenios institucionales.',
+      ],
+      [
+        '2023 – 2025',
+        'Beca Bachiller Plata',
+        'Obtuve la beca por examen de ingreso y rendimiento académico escolar.',
+      ],
+      [
+        'Investigación Operativa II',
+        'Reconocimiento de la UCB',
+        'Desarrollé un proyecto de simulación de colas e inventarios para un supermercado.',
+      ],
+    ]
+  : [
+      [
+        '2023 – 2027 · Expected graduation',
+        'Systems Engineering',
+        'Universidad Católica Boliviana “San Pablo”. Final semester in 2026.',
+      ],
+      [
+        '2025 · Second semester',
+        'Community scholarship · UCB Vice-Rector’s Office',
+        'I supported document management and updated records of institutional agreements for four months.',
+      ],
+      [
+        '2023 – 2025',
+        'Bachiller Plata scholarship',
+        'Awarded through an exam and academic performance in secondary school.',
+      ],
+      [
+        'Operations Research II',
+        'Recognition from UCB',
+        'I developed a simulation project on supermarket queues and inventory.',
+      ],
+    ];
+const stack = [
+  {
+    name: 'Frontend',
+    icon: siReact,
+    tools: 'React · TypeScript · JavaScript · Vue · Tailwind CSS · Astro',
+  },
+  { name: 'Backend', icon: siNodedotjs, tools: 'Node.js · Express · Python · REST · WebSocket · JWT' },
+  { name: es ? 'Desarrollo móvil' : 'Mobile', icon: siFlutter, tools: 'Flutter · Dart · React Native' },
+  {
+    name: es ? 'Bases de datos' : 'Databases',
+    icon: siPostgresql,
+    tools: 'PostgreSQL · MongoDB · DynamoDB · Firestore',
+  },
+  {
+    name: es ? 'Inteligencia artificial' : 'Artificial intelligence',
+    icon: siPython,
+    tools: 'Gemini · LLM · RAG · Embeddings · Machine learning',
+  },
+  {
+    name: es ? 'Cloud y herramientas' : 'Cloud and tools',
+    icon: siDocker,
+    tools: 'AWS Lambda · Firebase · Docker · Git · GitHub',
+  },
+];
+---
+
+<section id="about" class="wrap block">
+  <div class="split">
+    <div>
+      <h2>
+        {es ? 'Sobre' : 'About'} <em>{es ? 'mí' : 'me'}</em>
+      </h2>
+      <p>
+        {es
+          ? 'Soy Christian Coronel, desarrollador Full Stack Junior de La Paz, Bolivia. Estudio Ingeniería de Sistemas en la Universidad Católica Boliviana «San Pablo».'
+          : 'I’m Christian Coronel, a junior full stack developer based in La Paz, Bolivia. I study Systems Engineering at Universidad Católica Boliviana “San Pablo”.'}
+      </p>
+      <p>
+        {es
+          ? 'Me gusta trabajar en ambos lados de una aplicación. En College X Nexus implementé los permisos de la API y construí la pantalla donde los administradores revisan los cambios. En Halo combiné desarrollo web, IA y servicios de AWS.'
+          : 'I like working on both sides of an application. At College X Nexus I implemented API permissions and built the screen where administrators review changes. On Halo I combined web development, AI and AWS services.'}
+      </p>
+      <p>
+        {es
+          ? 'Busco un equipo donde seguir creciendo y colaboro de forma remota con empresas y emprendimientos.'
+          : 'I’m looking for a development team to grow with and I work remotely with businesses and founders.'}
+      </p>
+      <p>
+        <strong>{es ? 'Español nativo · Inglés B1' : 'Native Spanish · English B1'}</strong>
+      </p>
+      <div class="actions">
+        <a class="text-link" download href={cv(lang)} data-event="cv">
+          {copy[lang].resume}
+          <Download size={17} />
+        </a>
+        <a href={profile.linkedin}>LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="history">
+      {history.map(([year, title, desc]) => (
+        <article>
+          <small>{year}</small>
+          <h3>{title}</h3>
+          <p>{desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+  <div class="grid stats">
+    {stats.map(([n, label]) => (
+      <div>
+        <strong>{n}</strong>
+        {label}
+      </div>
+    ))}
+  </div>
+</section>
+<section class="wrap block">
+  <h2>
+    {es ? 'Tecnologías' : 'My'} <em>{es ? 'que utilizo' : 'tech stack'}</em>
+  </h2>
+  <div class="grid stack">
+    {stack.map(({ name, icon, tools }) => (
+      <article>
+        <h3>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d={icon.path} />
+          </svg>
+          {name}
+        </h3>
+        <p>{tools}</p>
+      </article>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import { getImage } from 'astro:assets';
+import hoodie from '../../assets/hoodie.png';
+import thumbs from '../../assets/shop-thumbnails-v2.png';
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import ShopApp from '../../components/ShopApp';
+import '@fontsource-variable/bricolage-grotesque';
+import '../../styles/shop.css';
+const [h, t] = await Promise.all([
+  getImage({ src: hoodie, width: 900, format: 'webp', quality: 82 }),
+  getImage({ src: thumbs, width: 1800, format: 'webp', quality: 82 }),
+]);
+---
+<DemoLayout title="Nébula — Ropa esencial · Demo" name="Nébula" description="Demo: tienda en línea con catálogo, carrito y pago con QR para toda Bolivia." themeColor="#f1eee6" accent="#d7ff3f">
+  <ShopApp client:only="react" hoodie={h.src} thumbs={t.src} />
+</DemoLayout>
